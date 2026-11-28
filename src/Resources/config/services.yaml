@@ -1,0 +1,33 @@
+services:
+  _defaults:
+    autowire: true
+    public: true
+
+  Sqids\Sqids:
+    public: false
+    arguments:
+      $alphabet: '%danilovl.sqids.alphabet%'
+      $minLength: '%danilovl.sqids.min_length%'
+      $blocklist: '%danilovl.sqids.blocklist%'
+
+  Danilovl\SqidsBundle\Service\SqidsService:
+    arguments:
+      $sqids: '@Sqids\Sqids'
+
+  Danilovl\SqidsBundle\Interfaces\SqidsServiceInterface: '@Danilovl\SqidsBundle\Service\SqidsService'
+
+  Danilovl\SqidsBundle\Request\SqidsRequestDecoder:
+    public: false
+
+  Danilovl\SqidsBundle\ParamConverter\SqidsParamConverter:
+    arguments:
+      $enable: '%danilovl.sqids.enable_param_converter%'
+      $managerRegistry: '@?doctrine'
+    tags:
+      # before EntityValueResolver (110), it only rewrites request attributes
+      - { name: controller.argument_value_resolver, priority: 222 }
+
+  Danilovl\SqidsBundle\EventListener\KernelListener:
+    autoconfigure: true
+    arguments:
+      $enable: '%danilovl.sqids.enable_param_converter%'

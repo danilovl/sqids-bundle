@@ -1,0 +1,6 @@
+services:
+  Danilovl\SqidsBundle\Twig\SqidsExtension:
+    public: false
+    autowire: true
+    tags:
+      - { name: twig.extension }
