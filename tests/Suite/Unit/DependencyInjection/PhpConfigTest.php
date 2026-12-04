@@ -27,11 +27,13 @@ class PhpConfigTest extends TestCase
     {
         $yamlContainer = new ContainerBuilder;
         $yamlLoader = new YamlFileLoader($yamlContainer, new FileLocator(self::DIR_CONFIG));
-        $yamlLoader->load($name . '.yaml');
+        $yamlFile = $name . '.yaml';
+        $yamlLoader->load($yamlFile);
 
         $phpContainer = new ContainerBuilder;
         $phpLoader = new PhpFileLoader($phpContainer, new FileLocator(self::DIR_CONFIG));
-        $phpLoader->load($name . '.php');
+        $phpFile = $name . '.php';
+        $phpLoader->load($phpFile);
 
         $yamlDefinitions = $this->describeDefinitions($yamlContainer);
         $phpDefinitions = $this->describeDefinitions($phpContainer);

@@ -61,10 +61,11 @@ class SqidsBundleTest extends TestCase
 
     public function testTwigFilterRegistered(): void
     {
-        $container = $this->getContainer([
+        $bundleConfig = [
             'alphabet' => SqidsServiceFactory::ALPHABET,
             'min_length' => SqidsServiceFactory::MIN_LENGTH
-        ]);
+        ];
+        $container = $this->getContainer($bundleConfig);
 
         /** @var Environment $twig */
         $twig = $container->get('twig');

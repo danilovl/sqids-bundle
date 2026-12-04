@@ -28,7 +28,8 @@ class SqidsExtension extends Extension
         $container->setParameter(self::PARAMETER_BLOCKLIST, $config['blocklist']);
         $container->setParameter(self::PARAMETER_ENABLE_PARAM_CONVERTER, $config['enable_param_converter']);
 
-        $loader = new YamlFileLoader($container, new FileLocator(__DIR__ . self::DIR_CONFIG));
+        $configDir = __DIR__ . self::DIR_CONFIG;
+        $loader = new YamlFileLoader($container, new FileLocator($configDir));
         $loader->load('services.yaml');
         $loader->load('twig.yaml');
     }
